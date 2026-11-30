@@ -1,0 +1,2 @@
+# Agent instructions
+Read PRD, architecture, UI, tasks and acceptance criteria first. Implement one approved task at a time. Preserve mockup layout and local-first design. Validate dependency APIs and licenses before installation; ask before paid/cloud services or major scope changes. Never overwrite arbitrary user code to synchronize visual edits. Test changes, report failures honestly, update task status only after verification. Do not commit user audio, secrets or model weights. Planning baseline only; no implementation approved by this commit.
