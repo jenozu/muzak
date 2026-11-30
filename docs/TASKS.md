@@ -1,0 +1,21 @@
+# Implementation checklist
+All tasks pending. Work sequentially within dependencies; record tests and decisions.
+- [ ] T01 P0: verify Strudel APIs, licensing, Windows install and audio routing (R01–R03).
+- [ ] T02 P0: scaffold React/TS and local Python service; pin validated dependencies.
+- [ ] T03 P1: implement mockup shell and project state (R03).
+- [ ] T04 P1: transport and shared clock (R01; T01).
+- [ ] T05 P1: CodeMirror and safe evaluation/error handling (R02; T04).
+- [ ] T06 P1: tracks and mixer (R03; T04).
+- [ ] T07 P1: versioned save/load and portable project (R04; T03).
+- [ ] T08 P2: clip arrangement and snapping (R05; T04,T07).
+- [ ] T09 P2: piano roll and drum grid (R06; T08).
+- [ ] T10 P2: structured generator/parser and round-trip tests (R08; T09).
+- [ ] T11 P2: effects rack and synchronization (R07; T10).
+- [ ] T12 P2: WAV export (R09; T08).
+- [ ] T13 P3: audio import, waveform and region loop (R10).
+- [ ] T14 P3: Demucs worker, progress/cancel and stem playback (R11; T13).
+- [ ] T15 P3: analysis and optional MIDI/classification (R12; T14).
+- [ ] T16 P4: learning tooltips and exercises (R13).
+- [ ] T17 P4: preset/sample library (R14; T07).
+- [ ] T18 P4: optional recipe assistant (R15; T15,T17).
+- [ ] T19: phase-level regression, accessibility, licensing and packaging checks.
