@@ -1,0 +1,17 @@
+node_modules/
+dist/
+.env
+.env.*
+!.env.example
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+coverage/
+local-data/
+models/
+*.wav
+*.mp3
+*.flac
+*.sqlite
+*.sqlite3
