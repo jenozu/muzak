@@ -1,0 +1,2 @@
+# Claude Code instructions
+Follow AGENTS.md. Start by reviewing T01 and proposing a feasibility plan. Keep changes small, explain JavaScript concepts when useful, preserve user assets, and request approval for architectural deviations. Use docs/TASKS.md and docs/ACCEPTANCE-CRITERIA.md as implementation gates.
