@@ -1,0 +1,4 @@
+# Learning mode
+Teach through original music projects. Plain-language description -> production term -> Strudel method -> JavaScript concept -> editable example -> listening exercise.
+Suggested sequence: rhythm/strings/numbers; melody/variables/arrays; synthesis/functions; effects/method chaining; sampling/objects; modulation/callbacks; arrangement/logic; complete song/modules.
+Example: muffled sound -> low-pass filter -> .lpf(800) -> method argument. Explain cutoff in Hz and let user compare settings. Validate examples against installed engine. Include reverb, delay, attack/release, panning, chopping and distortion. Distinguish Strudel mini-notation from general JavaScript. No paid AI required.
