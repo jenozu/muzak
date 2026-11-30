@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><title>Muzak T01 audio spike</title>
+<style>body{font:16px system-ui;background:#14171e;color:#eee;max-width:760px;margin:40px auto;padding:20px}fieldset{margin:16px 0}button,input{margin:8px}output{display:block;white-space:pre-wrap}</style>
+<h1>Muzak — T01 audio spike</h1><p>Experimental test harness. Start at low speaker volume. Apply edits explicitly; phase continuity is not yet verified.</p>
+<button id="play" disabled>Play / apply</button><button id="stop" disabled>Stop</button>
+<label>BPM <input id="bpm" type="number" min="60" max="180" value="120"></label>
+<div id="tracks"></div><output id="status" role="status">Loading engine…</output>
+<script src="https://unpkg.com/@strudel/web@1.0.3"></script>
+<script>
+const $ = id => document.getElementById(id);
+const tracks = [{name:"Bass",notes:"c2 ~ g2 ~",wave:"triangle"},{name:"Lead",notes:"c4 e4 g4 e4",wave:"sine"}];
+tracks.forEach((t,i)=>{
+ const field=document.createElement("fieldset");
+ field.innerHTML='<legend>'+t.name+'</legend><label>Notes <input id="notes'+i+'" value="'+t.notes+'"></label><label>Gain <input id="gain'+i+'" type="range" min="0" max="0.2" step="0.01" value="0.1"></label><label>Pan <input id="pan'+i+'" type="range" min="0" max="1" step="0.1" value="0.5"></label><label><input type="checkbox" id="mute'+i+'">Mute</label><label><input type="checkbox" id="solo'+i+'">Solo</label><label>Cutoff <input id="cut'+i+'" type="range" min="200" max="6000" value="1800"></label>';
+ $("tracks").append(field);
+});
+async function start(){
+ try {
+ const bpm=Number($("bpm").value);
+ if(!Number.isFinite(bpm)||bpm<60||bpm>180) throw Error("BPM must be 60–180");
+ const solo=tracks.some((_,i)=>$("solo"+i).checked);
+ const active=tracks.flatMap((t,i)=>{
+ if($("mute"+i).checked||(solo&&!$("solo"+i).checked))return [];
+ return [note($("notes"+i).value).s(t.wave).gain(Number($("gain"+i).value)).pan(Number($("pan"+i).value)).lpf(Number($("cut"+i).value))];
+ });
+ if(!active.length){await hush();$("status").textContent="All tracks silent";return;}
+ setcpm(bpm/4);
+ await stack(...active).play();
+ $("status").textContent="Playback requested; confirm audible output.";
+ }catch(e){$("status").textContent="Playback error: "+e.message;}
+}
+async function boot(){
+ try{await initStrudel();$("play").disabled=false;$("stop").disabled=false;$("status").textContent="Engine initialized; click Play.";}catch(e){$("status").textContent="Initialization error: "+e.message;}
+}
+$("play").onclick=start;
+$("stop").onclick=async()=>{try{await hush();$("status").textContent="Stop requested";}catch(e){$("status").textContent=e.message;}};
+boot();
+</script></html>
